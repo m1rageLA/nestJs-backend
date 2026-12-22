@@ -1,10 +1,16 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './adapter/in/app.controller.js';
-import { AppService } from './application/app.service.js';
+import { Controller, Get } from '@nestjs/common';
+
+@Controller()
+export class AppController {
+    @Get(["/health", ""])
+    getHealth() {
+        return "Health check passed";
+    }
+}
 
 @Module({
   imports: [],
   controllers: [AppController],
-  providers: [AppService],
 })
 export class AppModule {}
